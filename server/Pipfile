@@ -1,0 +1,21 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+django = "<7.0,>=6.0"
+djangorestframework = "*"
+django-cors-headers = "*"
+python-dotenv = "*"
+openai = "*"
+drf-yasg = "*"
+django-filter = "*"
+gunicorn = "*"
+whitenoise = "*"
+
+[dev-packages]
+coverage = "*"
+
+[requires]
+python_full_version = "3.14.2"

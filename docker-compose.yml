@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  # React Frontend (Nginx)
+  client:
+    build:
+      context: ./client
+    ports:
+      - "5173:80"
+    depends_on:
+      - server
+
+  # Django Backend (Gunicorn + SQLite for simplicity)
+  server:
+    build:
+      context: ./server
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./server:/app  # Mounted for local DB persistence
+    environment:
+      - DEBUG=True
+      - ALLOWED_HOSTS=localhost,127.0.0.1,server
+      - CORS_ALLOWED_ORIGINS=http://localhost:5173
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    command: >
+      sh -c "python manage.py collectstatic --noinput &&
+             python manage.py migrate &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000"
